@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Cuecut · Subtitle editor</title>
+    <link rel="stylesheet" href="../base.css" />
+    <style>
+      :root {
+        --bg: #f4f1e9;
+        --accent: #fe6338;
+        --on: #23160f;
+        --line: #d5d0c5;
+        --panel: #fffdf8;
+      }
+      strong i {
+        background: var(--accent);
+        padding: 3px 8px;
+        border-radius: 6px;
+        font-style: normal;
+      }
+      aside {
+        background: #191918;
+        color: white;
+        align-self: start;
+        position: sticky;
+        top: 16px;
+      }
+      #stage {
+        position: relative;
+        background: repeating-radial-gradient(
+          circle at 25% 20%,
+          #38294c 0,
+          #2e1e35 12%,
+          #da5235 22%,
+          #ffb14f 26%,
+          #350f40 36%
+        );
+        border-radius: 12px;
+        overflow: hidden;
+        aspect-ratio: 9/14;
+        display: grid;
+        place-items: center;
+      }
+      video {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        background: black;
+      }
+      #caption {
+        position: absolute;
+        bottom: 27%;
+        text-align: center;
+        font: bold 24px/1.22 Arial;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        width: 92%;
+        text-shadow: 0 2px 6px black;
+        pointer-events: none;
+      }
+      #play {
+        background: white;
+        color: black;
+      }
+      #scrub {
+        width: 100%;
+      }
+      #cues article {
+        border-top: 1px solid var(--line);
+        padding: 20px 0;
+        display: grid;
+        gap: 10px;
+        grid-template-columns: 1fr 1fr auto;
+      }
+      textarea {
+        resize: vertical;
+        grid-column: 1/-1;
+        line-height: 1.4;
+      }
+      article button {
+        padding: 8px;
+      }
+      article label {
+        min-width: 0;
+      }
+      article input {
+        padding: 9px;
+      }
+      #warning {
+        color: #a32412;
+      }
+      #file {
+        font-size: 13px;
+      }
+      @media (max-width: 800px) {
+        aside {
+          position: static;
+          grid-row: 1;
+        }
+        #stage {
+          aspect-ratio: auto;
+          height: 320px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong><i>CC</i> Cuecut</strong><a href="../index.html">← Workshop</a>
+    </header>
+    <div class="intro row">
+      <div>
+        <h1>Subtitle editor</h1>
+        <p>Mark your cuts in seconds. Preview the words as they land.</p>
+      </div>
+      <div class="row">
+        <button id="vtt">↓ VTT</button
+        ><button class="primary" id="srt">↓ Export SRT</button>
+      </div>
+    </div>
+    <main class="grid">
+      <section>
+        <div class="row">
+          <h2 id="count">Captions</h2>
+          <button id="reset">Clear track</button>
+        </div>
+        <small
+          >Use “Set” to capture the current time. Text and timing autosave
+          here.</small
+        >
+        <p role="alert" id="warning"></p>
+        <div id="cues"></div>
+        <button id="add" class="primary">+ Add caption</button>
+      </section>
+      <aside class="stack">
+        <div class="row"><b>Preview</b><output id="time">0.00 s</output></div>
+        <div id="stage">
+          <video hidden playsinline></video>
+          <div id="caption"></div>
+        </div>
+        <input
+          id="scrub"
+          type="range"
+          min="0"
+          max="10"
+          value="0"
+          step=".01"
+          aria-label="Playhead"
+        />
+        <div class="row">
+          <button id="play">▶︎ Play</button><span id="duration"></span>
+        </div>
+        <label
+          >Load local video<input type="file" id="file" accept="video/*"
+        /></label>
+        <p style="color: #cac7be; font-size: 13px">
+          Video stays on your device. Reload it after refreshing. Exports
+          contain subtitles only.
+        </p>
+      </aside>
+    </main>
+    <footer>
+      Cuecut / Subtitle tools<a href="../index.html">All tools ↗︎</a>
+    </footer>
+    <div id="toast" role="status"></div>
+    <script src="../common.js"></script>
+    <script src="editor.js"></script>
+  </body>
+</html>

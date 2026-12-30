@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Browser Workshop · Darshan Chaudhary</title>
+    <link rel="stylesheet" href="base.css" />
+    <style>
+      header strong:before {
+        content: "✳︎";
+        font-size: 30px;
+        vertical-align: middle;
+        margin-right: 10px;
+      }
+      h1 {
+        font-size: clamp(50px, 8.5vw, 114px);
+      }
+      em {
+        font-family: Georgia;
+        font-weight: 400;
+      }
+      .intro {
+        margin: 6vw 0 4vw;
+      }
+      .intro p {
+        max-width: 310px;
+        font-size: 18px;
+      }
+      main {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+      }
+      article {
+        aspect-ratio: 1.23;
+        display: grid;
+        place-items: center;
+        border-radius: 20px;
+        overflow: hidden;
+        margin-bottom: 21px;
+      }
+      svg {
+        width: 100%;
+        transition: transform 0.4s;
+      }
+      main a:hover svg {
+        transform: scale(1.07);
+      }
+      h2 {
+        font-size: 32px;
+        margin: 5px 0;
+      }
+      main p {
+        max-width: 340px;
+      }
+      b {
+        font-size: 23px;
+      }
+      @media (max-width: 760px) {
+        main {
+          grid-template-columns: 1fr;
+          gap: 36px;
+        }
+        .intro {
+          margin: 42px 0 30px;
+        }
+        article {
+          aspect-ratio: 1.55;
+        }
+        header strong {
+          font-size: 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>Darshan Chaudhary</strong
+      ><a href="https://github.com/DaitofulCreator/browser-workshop"
+        >GitHub ↗︎</a
+      >
+    </header>
+    <div class="intro row">
+      <h1>Browser <em>Workshop</em></h1>
+      <p>
+        Three tools I built for my own workflow. Try them here, no sign-in
+        needed.
+      </p>
+    </div>
+    <main>
+      <a href="ledger/index.html"
+        ><article style="background: #102822">
+          <svg viewBox="0 0 360 280" aria-hidden="true">
+            <defs>
+              <pattern
+                id="grid"
+                width="30"
+                height="30"
+                patternUnits="userSpaceOnUse"
+              >
+                <path d="M0 30V0H30" fill="none" stroke="#34534b" />
+              </pattern>
+            </defs>
+            <rect width="360" height="280" fill="url(#grid)" />
+            <g id="bars"></g>
+          </svg>
+        </article>
+        <div class="row"><small>01 / TRADING</small><b>↗︎</b></div>
+        <h2>Ledger R</h2>
+        <p>Record trades and compare results across market sessions.</p></a
+      >
+      <a href="cue/index.html"
+        ><article style="background: #ff6139">
+          <svg viewBox="0 0 360 280" aria-hidden="true">
+            <g id="wave"></g>
+            <g transform="rotate(-9 180 140)">
+              <rect
+                x="106"
+                y="90"
+                width="148"
+                height="100"
+                rx="21"
+                fill="#fff4dd"
+                stroke="black"
+                stroke-width="5"
+              />
+              <path d="M166 116L206 140L166 164Z" />
+            </g>
+          </svg>
+        </article>
+        <div class="row"><small>02 / VIDEO</small><b>↗︎</b></div>
+        <h2>Cuecut</h2>
+        <p>
+          Time captions against a local video and export a subtitle track.
+        </p></a
+      >
+      <a href="bloom/index.html"
+        ><article style="background: #ded6ff">
+          <svg viewBox="0 0 360 280" aria-hidden="true">
+            <defs>
+              <linearGradient id="petal" x2="1" y2="1">
+                <stop stop-color="#4116e1" />
+                <stop offset=".55" stop-color="#ff85ad" />
+                <stop offset="1" stop-color="#fff68a" />
+              </linearGradient>
+            </defs>
+            <g id="flower"></g>
+          </svg>
+        </article>
+        <div class="row"><small>03 / DESIGN</small><b>↗︎</b></div>
+        <h2>Bloom</h2>
+        <p>
+          Mix three colors into a gradient and take home the CSS or a wallpaper.
+        </p></a
+      >
+    </main>
+    <footer>
+      Designed &amp; built by Darshan Chaudhary<a
+        href="https://github.com/DaitofulCreator"
+        >@DaitofulCreator ↗︎</a
+      >
+    </footer>
+    <script>
+      for (let i = 0; i < 15; i++) {
+        const y = 209 - i * 10 + Math.sin(i * 1.6) * 24;
+        document.querySelector("#bars").innerHTML +=
+          '<path stroke="' +
+          (i % 4 === 1 ? "#ff967c" : "#9affbc") +
+          '" stroke-width="2" d="M' +
+          (12 + i * 24) +
+          " " +
+          y +
+          'v36 m-5 -36h10v36h-10Z m5 -54v72" fill="none"/>';
+      }
+      for (let i = 0; i < 40; i++) {
+        const h = 20 + 115 * Math.sin(i * 0.45) ** 2;
+        document.querySelector("#wave").innerHTML +=
+          '<rect x="' +
+          i * 9 +
+          '" y="' +
+          (140 - h / 2) +
+          '" width="5" height="' +
+          h +
+          '" rx="3"/>';
+      }
+      for (let i = 0; i < 18; i++)
+        document.querySelector("#flower").innerHTML +=
+          '<ellipse cx="180" cy="90" rx="35" ry="72" transform="rotate(' +
+          20 * i +
+          ' 180 140)" fill="url(#petal)"/>';
+    </script>
+  </body>
+</html>

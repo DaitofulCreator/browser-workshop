@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Bloom · Gradient designer</title>
+    <link rel="stylesheet" href="../base.css" />
+    <style>
+      :root {
+        --bg: #f5f2fa;
+        --ink: #251d38;
+        --accent: #5b32c8;
+        --line: #dfd9eb;
+        --sub: #6a607b;
+        --r: 25px;
+      }
+      strong span {
+        color: var(--accent);
+      }
+      h1 {
+        font: normal clamp(46px, 6vw, 84px) / 1 Georgia;
+        letter-spacing: -0.065em;
+      }
+      h1 i {
+        color: var(--accent);
+      }
+      #view {
+        min-height: 410px;
+        border: 0;
+        display: grid;
+        place-items: center;
+        position: relative;
+      }
+      #sample {
+        font: italic clamp(65px, 10vw, 140px) / 1 Georgia;
+        letter-spacing: -0.07em;
+      }
+      #view button {
+        position: absolute;
+        bottom: 18px;
+        right: 18px;
+        border-radius: 30px;
+      }
+      #colors {
+        display: flex;
+        gap: 10px;
+      }
+      #colors label {
+        flex: 1;
+        text-align: center;
+        font: 13px monospace;
+      }
+      input[type="color"] {
+        height: 62px;
+        padding: 0;
+        border: 0;
+        cursor: pointer;
+      }
+      input::-webkit-color-swatch-wrapper {
+        padding: 0;
+      }
+      input::-webkit-color-swatch {
+        border: 0;
+        border-radius: 12px;
+      }
+      pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        color: var(--sub);
+        margin-bottom: 0;
+      }
+      #presets {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 8px;
+      }
+      #presets button {
+        height: 42px;
+        border-radius: 100px;
+      }
+      @media (max-width: 800px) {
+        #view {
+          min-height: 260px;
+        }
+        .stack.left {
+          display: contents;
+        }
+        #codebox {
+          grid-row: 3;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong><span>✿</span> Bloom</strong
+      ><a href="../index.html">← Workshop</a>
+    </header>
+    <div class="row intro">
+      <h1>Gradient <i>studio</i></h1>
+      <div class="row">
+        <button id="undo">↶ Undo</button
+        ><button id="random" class="primary">Shuffle colors ✧</button>
+      </div>
+    </div>
+    <main class="grid">
+      <div class="stack left">
+        <section id="view">
+          <span id="sample">Bloom</span><button id="toggle">Hide type</button>
+        </section>
+        <section id="codebox">
+          <div class="row">
+            <h2>CSS</h2>
+            <button id="copy">Copy CSS</button>
+          </div>
+          <pre id="css"></pre>
+        </section>
+      </div>
+      <aside class="stack">
+        <h2>Palette</h2>
+        <div id="colors"></div>
+        <b>Presets</b>
+        <div id="presets"></div>
+        <label
+          >Shape<select id="shape">
+            <option>Linear</option>
+            <option>Radial</option>
+          </select></label
+        >
+        <label id="direction"
+          >Angle <output id="deg"></output
+          ><input type="range" min="0" max="360" id="angle"
+        /></label>
+        <label
+          >Middle stop <output id="percent"></output
+          ><input type="range" min="1" max="99" id="stop"
+        /></label>
+        <label
+          >Export size<select id="size">
+            <option value="1920,1080">Landscape · 1920 × 1080</option>
+            <option value="1080,1920">Portrait · 1080 × 1920</option>
+            <option value="1080,1080">Square · 1080 × 1080</option>
+          </select></label
+        >
+        <button class="primary" id="png">Download PNG ↓</button>
+        <small
+          >The sample text is preview-only. The gradient fits your chosen aspect
+          ratio.</small
+        >
+      </aside>
+    </main>
+    <footer>
+      Bloom / Color tools<a href="../index.html">All tools ↗︎</a>
+    </footer>
+    <div id="toast" role="status"></div>
+    <script src="../common.js"></script>
+    <script src="gradient.js"></script>
+  </body>
+</html>

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ledger R · Trade journal</title>
+    <link rel="stylesheet" href="../base.css" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #081612;
+        --panel: #10231e;
+        --line: #294139;
+        --ink: #f1faf1;
+        --sub: #acc0b9;
+        --accent: #a0ffbf;
+        --on: #092418;
+      }
+      strong span,
+      .up {
+        color: var(--accent);
+      }
+      .down {
+        color: #ffa18c;
+      }
+      #stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+      }
+      #stats b {
+        display: block;
+        font: 500 clamp(22px, 3vw, 38px) monospace;
+        letter-spacing: -0.05em;
+      }
+      canvas {
+        width: 100%;
+        height: 225px;
+        display: block;
+      }
+      select {
+        width: auto;
+      }
+      label select {
+        width: 100%;
+      }
+      aside {
+        align-self: start;
+      }
+      #list > div {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr 1fr auto;
+        gap: 10px;
+        border-top: 1px solid var(--line);
+        padding: 15px 0;
+        align-items: center;
+        font-size: 14px;
+      }
+      #list small {
+        display: block;
+        overflow-wrap: anywhere;
+      }
+      #list > div > * {
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      #list button {
+        padding: 9px;
+      }
+      @media (max-width: 920px) {
+        #stats {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 800px) {
+        aside {
+          grid-row: 2;
+        }
+        .stack {
+          display: contents;
+        }
+        .grid {
+          gap: 14px;
+        }
+        form {
+          display: grid !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong><span>◩</span> Ledger R</strong
+      ><a href="../index.html">← Workshop</a>
+    </header>
+    <div class="row intro">
+      <div>
+        <h1>Trade journal</h1>
+        <p id="mode"></p>
+      </div>
+      <button id="switch"></button>
+    </div>
+    <main class="grid">
+      <div class="stack">
+        <section>
+          <div class="row">
+            <h2>Performance</h2>
+            <select id="filter" aria-label="Filter session">
+              <option value="">All sessions</option>
+              <option>Asia</option>
+              <option>London</option>
+              <option>New York</option>
+            </select>
+          </div>
+          <div id="stats" style="margin: 24px 0"></div>
+          <small>CUMULATIVE R / TRADE</small
+          ><canvas aria-label="Cumulative result by trade number"></canvas>
+        </section>
+        <section>
+          <div class="row" style="margin-bottom: 16px">
+            <h2>Trade history</h2>
+            <button id="export">Export CSV ↓</button>
+          </div>
+          <div id="list"></div>
+        </section>
+      </div>
+      <aside>
+        <form id="entry" class="stack">
+          <h2>Log a trade</h2>
+          <label>Date<input required id="day" type="date" /></label>
+          <label
+            >Instrument<input
+              required
+              id="symbol"
+              value="XAUUSD"
+              maxlength="16"
+              pattern="[A-Za-z0-9][A-Za-z0-9._\/]{0,15}"
+          /></label>
+          <label
+            >Session<select id="session">
+              <option>Asia</option>
+              <option>London</option>
+              <option>New York</option>
+            </select></label
+          >
+          <label
+            >Direction<select id="side">
+              <option>Long</option>
+              <option>Short</option>
+            </select></label
+          >
+          <label
+            >Result in R<input
+              required
+              type="number"
+              min="-10000"
+              max="10000"
+              step=".01"
+              id="result"
+              placeholder="e.g. 2 or -1"
+          /></label>
+          <small
+            >1R is the amount you initially risked. Enter 0 for a break-even
+            trade.</small
+          >
+          <button class="primary">+ Save to my journal</button
+          ><small
+            >Stored in this browser. Export regularly to keep a backup.</small
+          >
+        </form>
+      </aside>
+    </main>
+    <footer>
+      Ledger R / Personal analytics<a href="../index.html">All tools ↗︎</a>
+    </footer>
+    <div role="status" id="toast"></div>
+    <script src="../common.js"></script>
+    <script src="journal.js"></script>
+  </body>
+</html>
